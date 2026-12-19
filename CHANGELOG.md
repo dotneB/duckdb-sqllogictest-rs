@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.11](https://github.com/dotneB/duckdb-sqllogictest-rs/compare/v0.1.10...v0.1.11) - 2026-12-19
+
+### <!-- 0 -->⛰️ Features
+
+- bump duckdb to 1.5.4
+
+### <!-- 7 -->🤖 CI
+
+- enforce conventional commit and PR titles with hooks and label-based release notes
+
 ## [0.1.10](https://github.com/dotneB/duckdb-sqllogictest-rs/compare/v0.1.9...v0.1.10) - 2026-05-28
 
 ### <!-- 0 -->⛰️ Features
