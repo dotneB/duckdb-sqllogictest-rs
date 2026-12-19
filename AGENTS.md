@@ -65,6 +65,17 @@ For narrow edits, run at least clippy + the most relevant focused test.
 - DuckDB/SQL: treat extension specs as untrusted, validate/normalize, escape SQL literals, keep formatting behavior stable.
 - Cross-platform: support Linux/macOS/Windows; avoid hard-coded separators; use `std::path` helpers.
 
+## Commits & PRs
+
+- Main is ruleset-protected: changes land via PR, squash-merged. No direct pushes.
+- Commit and PR titles MUST be Conventional Commits (`feat:`, `fix:`, `chore:`, …) —
+  enforced locally by `.githooks/commit-msg` (install once: `just install-hooks`)
+  and in CI by the PR-title workflow. Never bypass with `--no-verify`.
+- Label PRs by **user impact** (drives GitHub auto-generated release notes):
+  `enhancement` = features, `bug` = fixes, `documentation` = docs.
+  Pure-internal PRs get `chore`/`ci` and are excluded from release notes.
+- The PR title becomes the squash commit title, so write it as the changelog entry.
+
 ## High-value files
 - `src/cli.rs` - CLI args/flags
 - `src/main.rs` - entrypoint

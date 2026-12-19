@@ -1,3 +1,7 @@
+install-hooks:
+  git config core.hooksPath .githooks
+  @echo "Git hooks installed (commit-msg: conventional titles, pre-push: just check)."
+
 debug:
   cargo build
 
