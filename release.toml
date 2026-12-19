@@ -1,0 +1,9 @@
+# cargo-release configuration.
+# Version bump, commit, tag and push only: crates.io publishing is decoupled
+# into the tag-triggered Release workflow (katyo/publish-crates job, gated on
+# CI), so `publish` stays false here.
+# Release flow: `just cut-release <level>`; see .github/workflows/release.yml.
+publish = false
+allow-branch = ["main"]
+pre-release-commit-message = "chore: release {{version}}"
+tag-message = "chore: release {{version}}"

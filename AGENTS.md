@@ -75,6 +75,11 @@ For narrow edits, run at least clippy + the most relevant focused test.
   `enhancement` = features, `bug` = fixes, `documentation` = docs.
   Pure-internal PRs get `chore`/`ci` and are excluded from release notes.
 - The PR title becomes the squash commit title, so write it as the changelog entry.
+- Releases: `just release-preview <level>` (dry-run), then `just cut-release <level>`
+  (cargo-release bump + annotated tag + push, `publish = false` in `release.toml`).
+  The tag-triggered Release workflow re-runs CI as a gate, publishes to crates.io
+  via katyo/publish-crates, builds 5 platform binaries, and creates the GitHub
+  Release with auto-generated notes. There is no maintained CHANGELOG.md.
 
 ## High-value files
 - `src/cli.rs` - CLI args/flags
