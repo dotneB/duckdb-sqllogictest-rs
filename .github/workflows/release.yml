@@ -81,6 +81,11 @@ jobs:
           targets: ${{ matrix.target }}
           toolchain: ${{ env.RUST_TOOLCHAIN }}
 
+      # dtolnay skips target installation when the toolchain matches the
+      # runner default (1.94.0), leaving cross targets missing (E0463).
+      - name: Add Rust target
+        run: rustup target add ${{ matrix.target }}
+
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.target }}
