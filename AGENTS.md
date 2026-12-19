@@ -80,6 +80,14 @@ For narrow edits, run at least clippy + the most relevant focused test.
   The tag-triggered Release workflow re-runs CI as a gate, publishes to crates.io
   via katyo/publish-crates, builds 5 platform binaries, and creates the GitHub
   Release with auto-generated notes. There is no maintained CHANGELOG.md.
+- Trusted publishing is NOT yet configured (publishing uses the long-lived
+  `CARGO_REGISTRY_TOKEN` secret). To activate: (1) on crates.io, configure a
+  trusted publisher for this crate — GitHub repo `dotneB/duckdb-sqllogictest-rs`,
+  workflow `release.yml`; (2) in the `publish-crate` job, add
+  `permissions: id-token: write`, mint a token with
+  `rust-lang/crates-io-auth-action@v1`, and pass its output as `registry-token`
+  to katyo/publish-crates; (3) delete the secret. Order matters: configure
+  crates.io first, or publishing breaks.
 
 ## High-value files
 - `src/cli.rs` - CLI args/flags
