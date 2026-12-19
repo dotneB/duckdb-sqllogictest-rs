@@ -360,6 +360,9 @@ impl DuckdbDriver {
                 out
             }
             Value::Union(v) => Self::format_advanced_value_inner(v),
+            // duckdb::types::Value is non-exhaustive since duckdb-rs 1.20001.0;
+            // fall back to Debug for any future variants.
+            _ => format!("{value:?}"),
         }
     }
 
