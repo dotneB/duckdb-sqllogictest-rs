@@ -76,7 +76,10 @@ For narrow edits, run at least clippy + the most relevant focused test.
   Pure-internal PRs get `chore`/`ci` and are excluded from release notes.
 - The PR title becomes the squash commit title, so write it as the changelog entry.
 - Releases: `just release-preview <level>` (dry-run), then `just cut-release <level>`
-  (cargo-release bump + annotated tag + push, `publish = false` in `release.toml`).
+  (cargo-release bump commit + tag locally, `publish = false` + `push = false` in
+  `release.toml` — the main ruleset blocks direct pushes). Put the commit on branch
+  `release-v<version>`, open a `chore: release <version>` PR, squash-merge, then
+  `git tag -a v<version>` on the merge commit and push the tag.
   The tag-triggered Release workflow re-runs CI as a gate, publishes to crates.io
   via katyo/publish-crates, builds 5 platform binaries, and creates the GitHub
   Release with auto-generated notes. There is no maintained CHANGELOG.md.

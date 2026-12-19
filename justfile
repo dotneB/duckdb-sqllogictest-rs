@@ -6,7 +6,9 @@ install-hooks:
 release-preview level:
   cargo release {{ level }}
 
-# Cut a release: bump version, commit, annotated tag, push (see release.toml).
+# Cut a release: bump version + commit locally (push = false in release.toml).
+# Then: git branch release-v<version>, push it, open PR "chore: release <version>",
+# squash-merge, tag the merge commit (git tag -a v<version>), push the tag.
 # Crates.io publishing happens in the tag-triggered Release workflow.
 cut-release level:
   cargo release {{ level }} --execute

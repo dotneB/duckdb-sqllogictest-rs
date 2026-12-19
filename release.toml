@@ -4,6 +4,11 @@
 # CI), so `publish` stays false here.
 # Release flow: `just cut-release <level>`; see .github/workflows/release.yml.
 publish = false
+# The main ruleset blocks direct pushes, so cut-release only prepares the
+# bump commit + tag locally (push = false). Flow: put the commit on
+# release-v<version>, open a "chore: release <version>" PR, squash-merge,
+# then tag the merge commit and push the tag.
+push = false
 allow-branch = ["main"]
 pre-release-commit-message = "chore: release {{version}}"
 tag-message = "chore: release {{version}}"
