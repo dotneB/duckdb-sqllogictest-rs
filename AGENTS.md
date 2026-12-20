@@ -78,7 +78,7 @@ For narrow edits, run at least clippy + the most relevant focused test.
 - Releases: `just release-preview <level>` (dry-run), then `just cut-release <level>`
   (cargo-release bump + annotated tag + push, `publish = false` in `release.toml`).
   The tag-triggered Release workflow re-runs CI as a gate, publishes to crates.io
-  via katyo/publish-crates, builds 5 platform binaries, and creates the GitHub
+  via `cargo publish` (with a crates.io existence guard), builds 5 platform binaries, and creates the GitHub
   Release with auto-generated notes. There is no maintained CHANGELOG.md.
 - Trusted publishing is NOT yet configured (publishing uses the long-lived
   `CARGO_REGISTRY_TOKEN` secret). To activate: (1) on crates.io, configure a

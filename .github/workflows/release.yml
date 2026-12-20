@@ -45,13 +45,27 @@ jobs:
         with:
           cache: false
 
+      # Plain cargo publish (single-package crate; katyo/publish-crates is
+      # stuck on the deprecated node20 runtime with no newer release).
+      # The existence guard keeps tag reruns idempotent when the version
+      # was already published by an earlier attempt.
+      - name: Check crates.io for this version
+        id: check-crate
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["package"]["version"])')
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://crates.io/api/v1/crates/duckdb-slt/${version}")
+          echo "crates.io duckdb-slt ${version}: HTTP ${code}"
+          if [[ "${code}" == "200" ]]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish crate
-        uses: katyo/publish-crates@v2
-        with:
-          path: "./"
-          args: --no-verify --allow-dirty
-          registry-token: ${{ secrets.CARGO_REGISTRY_TOKEN }}
-          ignore-unpublished-changes: true
+        if: steps.check-crate.outputs.published != 'true'
+        run: cargo publish --locked --no-verify
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
 
   build:
     name: Build ${{ matrix.target }}
@@ -133,7 +147,7 @@ jobs:
           fetch-depth: 0
 
       - name: Download all artifacts
-        uses: actions/download-artifact@v6
+        uses: actions/download-artifact@v7
         with:
           pattern: duckdb-slt-*
           path: release_assets
